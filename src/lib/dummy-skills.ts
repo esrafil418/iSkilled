@@ -1,0 +1,67 @@
+export const dummySkills: SkillRecord[] = [
+	{
+		id: "skill-001",
+		title: "Inbox Triage",
+		slug: "inbox-triage",
+		description:
+			"Sorts incoming messages into actionable buckets and drafts quick replies.",
+		category: "Productivity",
+		tags: ["email", "automation", "workflow"],
+		installCommand: "npx skillctl install inbox-triage",
+		createdAt: "2026-06-11T09:00:00.000Z",
+		authorClerkId: "user_01j0inboxtriage",
+		authorEmail: "maya@marketplace.app",
+	},
+	{
+		id: "skill-002",
+		title: "Sprint Planner",
+		slug: "sprint-planner",
+		description:
+			"Turns backlog notes into a clean sprint plan with estimates and owners.",
+		category: "Planning",
+		tags: ["agile", "roadmap", "planning"],
+		installCommand: "npx skillctl install sprint-planner",
+		createdAt: "2026-06-10T16:20:00.000Z",
+		authorClerkId: "user_01jsprintplanner",
+		authorEmail: "leo@marketplace.app",
+	},
+	{
+		id: "skill-003",
+		title: "Support Summarizer",
+		slug: "support-summarizer",
+		description:
+			"Condenses long support threads into a short status, root cause, and next step.",
+		category: "Customer Support",
+		tags: ["support", "summary", "ops"],
+		installCommand: "npx skillctl install support-summarizer",
+		createdAt: "2026-06-09T11:45:00.000Z",
+		authorClerkId: null,
+		authorEmail: "nina@marketplace.app",
+	},
+	{
+		id: "skill-004",
+		title: "Research Scout",
+		slug: "research-scout",
+		description:
+			"Finds relevant sources, extracts evidence, and highlights useful citations.",
+		category: "Research",
+		tags: ["search", "analysis", "citations"],
+		installCommand: "npx skillctl install research-scout",
+		createdAt: "2026-06-08T08:15:00.000Z",
+		authorClerkId: "user_01jresearchscout",
+		authorEmail: null,
+	},
+	{
+		id: "skill-005",
+		title: "Release Notes Writer",
+		slug: "release-notes-writer",
+		description:
+			"Builds polished release notes from merged changes and issue references.",
+		category: "Communication",
+		tags: ["docs", "release", "writing"],
+		installCommand: "npx skillctl install release-notes-writer",
+		createdAt: "2026-06-07T14:30:00.000Z",
+		authorClerkId: null,
+		authorEmail: "owen@marketplace.app",
+	},
+];
