@@ -1,12 +1,20 @@
+import { useRouterState } from "@tanstack/react-router";
 import posthog from "posthog-js";
 import { useEffect } from "react";
-import { useRouterState } from "@tanstack/react-router";
 
 export function initPostHog() {
 	if (typeof window === "undefined") return;
 
-	posthog.init(import.meta.env.VITE_PUBLIC_POSTHOG_KEY, {
-		api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
+	const key = import.meta.env.VITE_PUBLIC_POSTHOG_KEY;
+	const host = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+
+	if (!key || !host) {
+		console.warn("PostHog configuration missing; analytics disabled.");
+		return;
+	}
+
+	posthog.init(key, {
+		api_host: host,
 		person_profiles: "identified_only",
 		capture_pageview: false,
 	});

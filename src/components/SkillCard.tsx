@@ -19,7 +19,7 @@ const SkillCard = ({
 	authorEmail,
 	installCommand,
 }: SkillRecord) => {
-	const authorName = authorEmail ? authorEmail.split("@")[0] : "Unknown";
+	const authorName = authorEmail?.split("@")[0] || "Unknown";
 	const createdDateLabel = createdAt
 		? new Date(createdAt).toLocaleDateString()
 		: "Unknown date";
@@ -28,17 +28,21 @@ const SkillCard = ({
 	const resetTimer = useRef<number | null>(null);
 
 	const handleCopyCommand = async () => {
-		await navigator.clipboard.writeText(installCommand);
-		setIsCopied(true);
+		try {
+			await navigator.clipboard.writeText(installCommand);
+			setIsCopied(true);
 
-		if (resetTimer.current) {
-			window.clearTimeout(resetTimer.current);
+			if (resetTimer.current) {
+				window.clearTimeout(resetTimer.current);
+			}
+
+			resetTimer.current = window.setTimeout(() => {
+				setIsCopied(false);
+				resetTimer.current = null;
+			}, 1500);
+		} catch (error) {
+			console.error("Failed to copy command:", error);
 		}
-
-		resetTimer.current = window.setTimeout(() => {
-			setIsCopied(false);
-			resetTimer.current = null;
-		}, 1500);
 	};
 
 	useEffect(() => {
@@ -52,7 +56,7 @@ const SkillCard = ({
 	return (
 		<article className="skill-card">
 			<Link
-				to="skills"
+				to="/skills"
 				tabIndex={-1}
 				aria-label={`Open ${title}`}
 				className="overlay"
