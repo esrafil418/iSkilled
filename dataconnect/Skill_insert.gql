@@ -1,0 +1,7 @@
+# This is a file for you to write an un-named mutation. 
+# Only one un-named mutation is allowed per file.
+mutation {
+  skill_insert(
+    data: {id: "11111111222233334444555555555558", authorClerkId: "user_3EzhzGVycs1dNoPfffXTtAygauZ", createdAt: "2026-06-11T19:20:26.149Z", description: "Turns backlog notes into a clean sprint plan with estimates and owners.", installCommand: "npx skillctl install sprint-planner", promptConfig: "You are a professional performance optimization engineer", tags: ["ai-agent", "engineering"], title: "Sprint Planner", usageExample: "Review the code and optimize it"}
+  )
+}

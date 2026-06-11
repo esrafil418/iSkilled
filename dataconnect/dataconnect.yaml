@@ -1,0 +1,13 @@
+specVersion: "v1"
+serviceId: "marketplace-3d1ab-service"
+location: "us-east4"
+schemas:
+  - source: "./schema"
+    datasource:
+      postgresql:
+        database: "marketplace-3d1ab-database"
+        cloudSql:
+          instanceId: "marketplace-3d1ab-instance"
+          # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
+          # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
+connectorDirs: ["./connectors"]

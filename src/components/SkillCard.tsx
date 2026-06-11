@@ -1,3 +1,4 @@
+import type { GetSkillsData } from "#/dataconnect-generated";
 import { Link } from "@tanstack/react-router";
 import {
 	ArrowBigUp,
@@ -9,20 +10,21 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+type SkillCardProps = GetSkillsData["skills"][number]
 const SkillCard = ({
 	title,
-	slug,
 	description,
-	category,
 	tags,
 	createdAt,
-	authorEmail,
 	installCommand,
-}: SkillRecord) => {
+	author,
+}: SkillCardProps) => {
 	const authorName = authorEmail?.split("@")[0] || "Unknown";
 	const createdDateLabel = createdAt
 		? new Date(createdAt).toLocaleDateString()
 		: "Unknown date";
+
+		const category = tags[0] ?? "General";
 
 	const [isCopied, setIsCopied] = useState(false);
 	const resetTimer = useRef<number | null>(null);
@@ -76,9 +78,10 @@ const SkillCard = ({
 			<div className="body">
 				<div className="meta">
 					<div className="author">
-						<img src="/logo512.png" alt="avatar" className="avatar" />
+						<img src={author.imageUrl || '/logo512.png'} alt={`${author.username} avatar`}
+						className="avatar" />
 						<div className="author-copy">
-							<p>{authorName}</p>
+							<p>{author.username}</p>
 							<p>{createdDateLabel}</p>
 						</div>
 					</div>
@@ -118,7 +121,7 @@ const SkillCard = ({
 						</button>
 						<div className="comments">
 							<MessageSquare size={14} />
-							<span>{authorEmail ? 1 : 0}</span>
+							<span>{author.email ? 1 : 0}</span>
 						</div>
 					</div>
 
