@@ -10,7 +10,12 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Crosshair from "#/components/Crosshair";
 import Navbar from "#/components/Navbar";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+import { initPostHog, PostHogPageviewTracker } from "../lib/posthog";
 import appCss from "../styles.css?url";
+
+if (typeof window !== "undefined") {
+	initPostHog();
+}
 
 interface MyRouterContext {
 	queryClient: QueryClient;
@@ -52,6 +57,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			</head>
 			<body className="font-sans antialiased wrap-anywhere">
 				<ClerkProvider>
+					<PostHogPageviewTracker />
 					<div id="root-layout">
 						<header>
 							<div className="frame">
