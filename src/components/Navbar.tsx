@@ -9,7 +9,7 @@ const Navbar = () => (
 				<div className="glyph" />
 			</div>
 			<Link to="/">
-				<span>Skilled</span>
+				<span>iSkilled</span>
 			</Link>
 		</div>
 
