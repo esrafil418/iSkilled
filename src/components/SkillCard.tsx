@@ -19,6 +19,11 @@ const SkillCard = ({
 	authorEmail,
 	installCommand,
 }: SkillRecord) => {
+	const authorName = authorEmail ? authorEmail.split("@")[0] : "Unknown";
+	const createdDateLabel = createdAt
+		? new Date(createdAt).toLocaleDateString()
+		: "Unknown date";
+
 	const [isCopied, setIsCopied] = useState(false);
 	const resetTimer = useRef<number | null>(null);
 
@@ -69,8 +74,8 @@ const SkillCard = ({
 					<div className="author">
 						<img src="/logo512.png" alt="avatar" className="avatar" />
 						<div className="author-copy">
-							<p>Esrafil</p>
-							<p>{new Date(createdAt as string).toLocaleDateString()}</p>
+							<p>{authorName}</p>
+							<p>{createdDateLabel}</p>
 						</div>
 					</div>
 					<p className="category">{category}</p>
