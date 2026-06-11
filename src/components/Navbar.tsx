@@ -11,6 +11,7 @@ const Navbar = () => (
 				<span>Skilled</span>
 			</Link>
 		</div>
+
 		<div className="actions">
 			<Link to="/sign-in/$" className="btn-primary">
 				<LogIn size={16} />
