@@ -66,12 +66,12 @@ const SkillCard = ({
 
 			<div className="body">
 				<div className="meta">
-					<div className="author">
-						<img src="/logo512.png" alt="avatar" className="avatar" />
-						<div className="author-copy">
-							<p>Esrafil</p>
-							<p>{new Date(createdAt as string).toLocaleDateString()}</p>
-						</div>
+				<div className="author">
+					<img src="/logo512.png" alt="avatar" className="avatar" />
+					<div className="author-copy">
+						<p>{authorName}</p>
+						<p>{createdDateLabel}</p>
+					</div>
 					</div>
 					<p className="category">{category}</p>
 				</div>
